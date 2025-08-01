@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amor Infinito 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .circle-btn {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .circle-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .floating-phrase {
+      position: absolute;
+      background-color: #ffb6c1;
+      padding: 15px 25px;
+      border-radius: 20px;
+      color: white;
+      font-size: 1.3rem;
+      animation: fadeOut 4s ease forwards;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: scale(0.95); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="loveButton" class="circle-btn">❤️</button>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="Linda-Muchachita.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const frases = [
+      "Eres mi sol en días nublados ☀️",
+      "Contigo, cada momento es mágico ✨",
+      "Tu sonrisa ilumina mi mundo ❤️",
+      "Amarte es lo más fácil del universo 🌌",
+      "Desde que te vi, supe que eras tú 💘",
+      "Tú y yo, por siempre 🕊️",
+      "Tus ojos tienen el brillo que buscaba 🔥",
+      "Quiero verte feliz, siempre 🎈",
+      "Eres mi poema favorito 📖",
+      "Te amo más de lo que las palabras pueden decir 💞"
+    ];
+
+    const button = document.getElementById('loveButton');
+    const music = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    button.addEventListener('click', () => {
+      // Elegir frase al azar
+      const random = frases[Math.floor(Math.random() * frases.length)];
+
+      // Crear elemento
+      const phraseBox = document.createElement('div');
+      phraseBox.classList.add('floating-phrase');
+      phraseBox.textContent = random;
+
+      // Posición aleatoria dentro de la ventana
+      const maxX = window.innerWidth - 250;
+      const maxY = window.innerHeight - 100;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      phraseBox.style.left = `${x}px`;
+      phraseBox.style.top = `${y}px`;
+
+      document.body.appendChild(phraseBox);
+
+      // Eliminar después de 5 segundos
+      setTimeout(() => {
+        phraseBox.remove();
+      }, 5000);
+
+      // Reproducir música al primer clic
+      if (!isPlaying) {
+        music.play().catch(err => console.log("Autoplay bloqueado:", err));
+        isPlaying = true;
+      }
+    });
+  </script>
+</body>
+</html>
